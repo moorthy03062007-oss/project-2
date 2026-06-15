@@ -1,0 +1,398 @@
+# Product Requirements Document (PRD)
+
+## Project Title
+
+**MD5 Hash Checker Web Application**
+
+---
+
+# 1. Introduction
+
+### Project Overview
+
+The MD5 Hash Checker is a web-based application that enables users to generate, verify, and compare MD5 hashes directly in the browser. The application is built using HTML, CSS, and JavaScript, providing a simple and responsive interface for students, developers, and cybersecurity enthusiasts.
+
+### Purpose
+
+The purpose of this project is to help users:
+
+* Generate MD5 hashes from text input.
+* Verify whether a text string matches a given MD5 hash.
+* Compare two MD5 hashes.
+* Learn basic cryptographic hashing concepts.
+
+---
+
+# 2. Project Goals
+
+### Primary Goals
+
+* Generate MD5 hash values instantly.
+* Verify MD5 hashes accurately.
+* Compare multiple hashes.
+* Provide a clean and responsive user interface.
+
+### Secondary Goals
+
+* Copy generated hashes to clipboard.
+* Display validation messages.
+* Support mobile and desktop devices.
+
+---
+
+# 3. Scope
+
+## In Scope
+
+* Text-based MD5 hash generation.
+* MD5 hash verification.
+* Hash comparison.
+* Copy-to-clipboard functionality.
+* Input validation.
+* Responsive design.
+
+## Out of Scope
+
+* User authentication.
+* Database storage.
+* File upload hashing.
+* Server-side processing.
+* Advanced cryptographic algorithms.
+
+---
+
+# 4. Target Users
+
+### Students
+
+Learning cryptography and cybersecurity concepts.
+
+### Developers
+
+Testing APIs, passwords, and data integrity.
+
+### Security Beginners
+
+Practicing hash verification techniques.
+
+---
+
+# 5. Functional Requirements
+
+## FR-1: Generate MD5 Hash
+
+### Description
+
+Users can enter text and generate an MD5 hash.
+
+### Inputs
+
+* Text Input Field
+
+### Process
+
+* User enters text.
+* User clicks "Generate Hash".
+* System computes MD5 hash.
+
+### Output
+
+* Generated MD5 hash displayed.
+
+### Acceptance Criteria
+
+* Hash generated within 1 second.
+* Output displayed correctly.
+
+---
+
+## FR-2: Verify MD5 Hash
+
+### Description
+
+Users can verify if text matches a supplied MD5 hash.
+
+### Inputs
+
+* Original Text
+* MD5 Hash
+
+### Process
+
+* Generate MD5 hash from input text.
+* Compare with provided hash.
+
+### Output
+
+* Match Found
+* No Match Found
+
+### Acceptance Criteria
+
+* Accurate comparison result.
+* Case-insensitive verification.
+
+---
+
+## FR-3: Compare Two Hashes
+
+### Description
+
+Compare two MD5 hash values.
+
+### Inputs
+
+* Hash A
+* Hash B
+
+### Output
+
+* Hashes Match
+* Hashes Do Not Match
+
+### Acceptance Criteria
+
+* Instant comparison.
+* Correct result displayed.
+
+---
+
+## FR-4: Copy Hash
+
+### Description
+
+Copy generated hash to clipboard.
+
+### Acceptance Criteria
+
+* Single-click copy.
+* Confirmation message displayed.
+
+---
+
+## FR-5: Clear Data
+
+### Description
+
+Reset all form fields.
+
+### Acceptance Criteria
+
+* Remove all entered data.
+* Clear results and messages.
+
+---
+
+# 6. Non-Functional Requirements
+
+## Performance
+
+* Hash generation time less than 1 second.
+
+## Security
+
+* No data sent to servers.
+* Browser-side processing only.
+
+## Usability
+
+* Easy-to-use interface.
+* Clear navigation.
+
+## Compatibility
+
+* Google Chrome
+* Mozilla Firefox
+* Microsoft Edge
+* Brave Browser
+
+## Responsiveness
+
+* Desktop
+* Tablet
+* Mobile Devices
+
+---
+
+# 7. User Interface Requirements
+
+## Header
+
+* Project Title
+* Brief Description
+
+## Section 1: Hash Generator
+
+* Text Area
+* Generate Button
+* Hash Output
+* Copy Button
+
+## Section 2: Hash Verification
+
+* Text Input
+* MD5 Input
+* Verify Button
+* Result Display
+
+## Section 3: Hash Comparison
+
+* Hash Input 1
+* Hash Input 2
+* Compare Button
+* Result Display
+
+## Footer
+
+* Developer Information
+* Copyright Notice
+
+---
+
+# 8. User Flow
+
+### Generate Hash Flow
+
+```text
+Open Application
+        ↓
+Enter Text
+        ↓
+Generate Hash
+        ↓
+Display MD5 Hash
+        ↓
+Copy Hash (Optional)
+```
+
+### Verify Hash Flow
+
+```text
+Enter Text
+       ↓
+Enter MD5 Hash
+       ↓
+Verify
+       ↓
+Display Result
+```
+
+### Compare Hash Flow
+
+```text
+Enter Hash A
+       ↓
+Enter Hash B
+       ↓
+Compare
+       ↓
+Display Result
+```
+
+---
+
+# 9. Validation Rules
+
+| Field          | Validation                      |
+| -------------- | ------------------------------- |
+| Text Input     | Cannot be empty                 |
+| Hash Input     | Must be 32 characters           |
+| Hash Input     | Must contain hexadecimal values |
+| Compare Inputs | Both fields required            |
+
+### Valid MD5 Example
+
+```text
+5d41402abc4b2a76b9719d911017c592
+```
+
+### Invalid MD5 Example
+
+```text
+123456
+```
+
+---
+
+# 10. Error Handling
+
+| Error               | Message                 |
+| ------------------- | ----------------------- |
+| Empty Text          | Please enter text       |
+| Empty Hash          | Please enter a hash     |
+| Invalid Hash        | Invalid MD5 hash format |
+| Verification Failed | Hash does not match     |
+
+---
+
+# 11. Success Messages
+
+| Action   | Message                     |
+| -------- | --------------------------- |
+| Generate | Hash generated successfully |
+| Verify   | Match found                 |
+| Compare  | Hashes match                |
+| Copy     | Copied to clipboard         |
+
+---
+
+# 12. Technology Stack
+
+### Frontend
+
+* HTML5
+* CSS3
+* JavaScript (ES6)
+
+### Library
+
+* CryptoJS MD5
+
+### Development Tools
+
+* VS Code
+* Chrome Developer Tools
+
+---
+
+# 13. Deliverables
+
+### Source Files
+
+```text
+index.html
+style.css
+script.js
+README.md
+```
+
+### Documentation
+
+* Project Report
+* User Guide
+* PRD Document
+
+---
+
+# 14. Future Enhancements
+
+* File MD5 Hash Checker
+* SHA-1 Support
+* SHA-256 Support
+* SHA-512 Support
+* Dark Mode
+* Hash History
+* Export Results as PDF
+
+---
+
+# 15. Success Criteria
+
+The project will be considered successful if:
+
+* Users can generate MD5 hashes accurately.
+* Hash verification works correctly.
+* Hash comparison produces correct results.
+* Application functions entirely within the browser.
+* Interface is responsive and user-friendly.
+* No backend server is required.

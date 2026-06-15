@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD5 Hash Checker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- CryptoJS MD5 Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-icon">🔐</div>
+      <h1 class="header-title">MD5 Hash Checker</h1>
+      <p class="header-desc">Generate, verify, and compare MD5 hashes instantly — right in your browser. No data is sent to any server.</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- ===== SECTION 1: HASH GENERATOR ===== -->
+    <section class="card" id="section-generate">
+      <div class="card-header">
+        <span class="card-icon">⚙️</span>
+        <div>
+          <h2 class="card-title">Hash Generator</h2>
+          <p class="card-subtitle">Enter any text to generate its MD5 hash value</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="gen-input" class="form-label">Text Input</label>
+        <textarea
+          id="gen-input"
+          class="form-textarea"
+          placeholder="Type or paste your text here..."
+          rows="4"
+          aria-label="Text to hash"
+        ></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="gen-btn" onclick="generateHash()">
+        <span class="btn-icon">⚡</span> Generate Hash
+      </button>
+
+      <div class="result-box hidden" id="gen-result-box">
+        <label class="form-label">Generated MD5 Hash</label>
+        <div class="hash-output-row">
+          <input type="text" id="gen-output" class="form-input hash-output" readonly aria-label="Generated hash output" />
+          <button class="btn btn-copy" id="copy-btn" onclick="copyHash()" title="Copy to clipboard">
+            <span id="copy-icon">📋</span>
+          </button>
+        </div>
+        <div class="message success hidden" id="copy-msg">✅ Copied to clipboard!</div>
+      </div>
+
+      <div class="message error hidden" id="gen-error"></div>
+      <div class="message success hidden" id="gen-success"></div>
+    </section>
+
+    <!-- ===== SECTION 2: HASH VERIFICATION ===== -->
+    <section class="card" id="section-verify">
+      <div class="card-header">
+        <span class="card-icon">✅</span>
+        <div>
+          <h2 class="card-title">Hash Verification</h2>
+          <p class="card-subtitle">Check if a text string matches a given MD5 hash</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ver-text" class="form-label">Original Text</label>
+        <input
+          type="text"
+          id="ver-text"
+          class="form-input"
+          placeholder="Enter original text..."
+          aria-label="Original text for verification"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="ver-hash" class="form-label">MD5 Hash to Verify</label>
+        <input
+          type="text"
+          id="ver-hash"
+          class="form-input"
+          placeholder="Enter 32-character MD5 hash..."
+          maxlength="32"
+          aria-label="MD5 hash to verify against"
+        />
+        <span class="char-count" id="ver-hash-count">0 / 32</span>
+      </div>
+
+      <button class="btn btn-secondary" onclick="verifyHash()">
+        <span class="btn-icon">🔍</span> Verify Hash
+      </button>
+
+      <div class="message hidden" id="ver-result"></div>
+    </section>
+
+    <!-- ===== SECTION 3: HASH COMPARISON ===== -->
+    <section class="card" id="section-compare">
+      <div class="card-header">
+        <span class="card-icon">🔄</span>
+        <div>
+          <h2 class="card-title">Hash Comparison</h2>
+          <p class="card-subtitle">Compare two MD5 hash values directly</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="form-group">
+          <label for="cmp-a" class="form-label">Hash A</label>
+          <input
+            type="text"
+            id="cmp-a"
+            class="form-input"
+            placeholder="Enter first MD5 hash..."
+            maxlength="32"
+            aria-label="First hash for comparison"
+          />
+          <span class="char-count" id="cmp-a-count">0 / 32</span>
+        </div>
+
+        <div class="compare-vs">VS</div>
+
+        <div class="form-group">
+          <label for="cmp-b" class="form-label">Hash B</label>
+          <input
+            type="text"
+            id="cmp-b"
+            class="form-input"
+            placeholder="Enter second MD5 hash..."
+            maxlength="32"
+            aria-label="Second hash for comparison"
+          />
+          <span class="char-count" id="cmp-b-count">0 / 32</span>
+        </div>
+      </div>
+
+      <button class="btn btn-accent" onclick="compareHashes()">
+        <span class="btn-icon">⚖️</span> Compare Hashes
+      </button>
+
+      <div class="message hidden" id="cmp-result"></div>
+    </section>
+
+    <!-- ===== CLEAR ALL ===== -->
+    <div class="clear-row">
+      <button class="btn btn-outline" onclick="clearAll()">
+        🗑️ Clear All Fields
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-dev">👨‍💻 Developed for cybersecurity education &amp; developer tooling</p>
+      <p class="footer-note">All processing is done entirely in your browser. No data is transmitted to any server.</p>
+      <p class="footer-copy">© 2026 MD5 Hash Checker · Built with HTML, CSS &amp; JavaScript · Powered by CryptoJS</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
